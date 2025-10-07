@@ -1,2 +1,39 @@
-# S-DES
-Developed based on Python and PyQt5, implemented the core functions of the S-DES algorithm. It provides a GUI for interactive functionality.
+# S-DES 加密解密系统实现
+本项目基于“信息安全导论”课程要求，实现了**S-DES** 算法的完整加解密功能，包含 GUI 交互界面，满足实验要求的 5 个关卡（基本测试、交叉测试、ASCII 扩展、暴力破解、封闭测试）。
+
+
+## 项目概述
+S-DES 是一种分组密码算法，分组长度为 8-bit，密钥长度为 10-bit，通过两轮迭代实现加密和解密。本项目使用 Python + PyQt5 开发，核心功能包括：
+- 8-bit 二进制数据的加解密
+- ASCII 字符串的分组加解密（1 Byte/分组）
+- 基于明密文对的密钥暴力破解
+- 密钥碰撞检测（同一明文对应多密钥生成相同密文）
+
+
+## 功能特性
+| 功能模块         | 描述                                                                 |
+|------------------|----------------------------------------------------------------------|
+| 基本测试         | 输入 8-bit 明文/密文 + 10-bit 密钥，实现单次加密或解密                  |
+| ASCII 扩展       | 支持任意 ASCII 字符串输入，自动分 8-bit 分组加密，输出加密后字符串  |
+| 暴力破解         | 遍历所有 1024 种（2^10）密钥，找到匹配明密文对的密钥，并统计耗时    |
+| 封闭测试         | 检测指定明文是否存在“多密钥→同一密文”的碰撞情况                     |
+
+
+
+## 环境
+- **Python 版本**：3.9
+- **依赖库**：PyQt5
+- **操作系统**：Windows
+
+
+## 项目目录结构
+```bash
+S-DES/
+├── test_results/            # 测试图
+├── sdes_algorithm.py        # 核心算法实现
+├── sdes_gui.py              # GUI 界面实现，运行该代码启动程序
+├── docs/
+│   ├── UserGuide.md         # 用户操作指南
+│   └── DevelopmentManual.md # 开发手册
+└── README.md
+```
